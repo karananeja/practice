@@ -27688,3 +27688,29 @@ function increasingBST(root) {
 
   return dummy.right;
 }
+
+/**
+ * @param {TreeNode | null} root
+ * @returns {number}
+ */
+function deepestLeavesSum(root) {
+  let levelSum = 0,
+    queueIndex = 0;
+  const queue = [root];
+
+  while (queueIndex < queue.length) {
+    const levelSize = queue.length - queueIndex;
+    levelSum = 0;
+
+    for (let i = 0; i < levelSize; i++) {
+      const node = queue[queueIndex++];
+
+      if (node.left) queue.push(node.left);
+      if (node.right) queue.push(node.right);
+
+      levelSum += node.val;
+    }
+  }
+
+  return levelSum;
+}
