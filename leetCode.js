@@ -27714,3 +27714,35 @@ function deepestLeavesSum(root) {
 
   return levelSum;
 }
+
+/**
+ * @param {number[]} nums
+ * @returns {number}
+ */
+function countElements(nums) {
+  let min = Infinity,
+    max = -Infinity;
+  let minCount = 0,
+    maxCount = 0;
+
+  for (const num of nums) {
+    if (num < min) {
+      min = num;
+      minCount = 1;
+    } else if (num === min) {
+      minCount++;
+    }
+
+    if (num > max) {
+      max = num;
+      maxCount = 1;
+    } else if (num === max) {
+      maxCount++;
+    }
+  }
+
+  if (min === max) return 0;
+
+  return nums.length - minCount - maxCount;
+}
+console.log({ countElements: countElements([-94718, 813]) });
