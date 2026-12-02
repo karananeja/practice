@@ -27746,3 +27746,30 @@ function countElements(nums) {
   return nums.length - minCount - maxCount;
 }
 console.log({ countElements: countElements([-94718, 813]) });
+
+/**
+ * @param {Node} root
+ * @returns {number}
+ */
+function sumEvenGrandparent(root) {
+  let sum = 0;
+
+  /**
+   * @param {Node} node
+   * @param {Node} parent
+   * @param {Node} grandparent
+   * @returns {void}
+   */
+  function dfs(node, parent, grandparent) {
+    if (!node) return;
+
+    if (grandparent && grandparent.val % 2 === 0) sum += node.val;
+
+    dfs(node.left, node, parent);
+    dfs(node.right, node, parent);
+  }
+
+  dfs(root, null, null);
+
+  return sum;
+}
