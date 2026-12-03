@@ -27773,3 +27773,33 @@ function sumEvenGrandparent(root) {
 
   return sum;
 }
+
+/**
+ * @param {number[]} nums
+ * @returns {number}
+ */
+function countSpecialIntegers(nums) {
+  const occurrences = {};
+
+  for (let i = 0; i < nums.length; i++) {
+    const num = nums[i];
+
+    if (!occurrences[num]) occurrences[num] = [];
+    occurrences[num].push(i);
+  }
+
+  let specialCount = 0;
+
+  for (const num in occurrences) {
+    const indices = occurrences[num];
+
+    if (indices.length !== 3) continue;
+
+    const [first, second, third] = indices;
+
+    if (second - first === third - second) specialCount++;
+  }
+
+  return specialCount;
+}
+console.log({ countSpecialIntegers: countSpecialIntegers([8, 8, 8, 8]) });
