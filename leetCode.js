@@ -27803,3 +27803,54 @@ function countSpecialIntegers(nums) {
   return specialCount;
 }
 console.log({ countSpecialIntegers: countSpecialIntegers([8, 8, 8, 8]) });
+
+/**
+ * @param {TreeNode | null} root1
+ * @param {TreeNode | null} root2
+ * @returns {number[]}
+ */
+function getAllElements(root1, root2) {
+  /**
+   * @param {TreeNode | null} node
+   * @returns {number[]}
+   */
+  function extractInorder(node) {
+    const elements = [];
+
+    /**
+     * @param {TreeNode | null} currentNode
+     * @returns {void}
+     */
+    function dfs(currentNode) {
+      if (!currentNode) return;
+      dfs(currentNode.left);
+      elements.push(currentNode.val);
+      dfs(currentNode.right);
+    }
+
+    dfs(node);
+    return elements;
+  }
+
+  const list1 = extractInorder(root1);
+  const list2 = extractInorder(root2);
+  const merged = [];
+
+  let p1 = 0,
+    p2 = 0;
+
+  while (p1 < list1.length && p2 < list2.length) {
+    if (list1[p1] <= list2[p2]) merged.push(list1[p1++]);
+    else merged.push(list2[p2++]);
+  }
+
+  while (p1 < list1.length) {
+    merged.push(list1[p1++]);
+  }
+
+  while (p2 < list2.length) {
+    merged.push(list2[p2++]);
+  }
+
+  return merged;
+}
