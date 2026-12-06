@@ -27853,3 +27853,31 @@ function getAllElements(root1, root2) {
 
   return merged;
 }
+
+/**
+ * @param {TreeNode | null} root
+ * @returns {number}
+ */
+function goodNodes(root) {
+  let count = 0;
+
+  /**
+   * @param {TreeNode | null} node
+   * @param {number} maxValue
+   */
+  function dfs(node, maxValue) {
+    if (!node) return;
+
+    if (node.val >= maxValue) {
+      count++;
+      maxValue = node.val;
+    }
+
+    dfs(node.left, maxValue);
+    dfs(node.right, maxValue);
+  }
+
+  dfs(root, -Infinity);
+
+  return count;
+}
