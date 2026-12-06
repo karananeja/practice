@@ -27819,7 +27819,6 @@ function getAllElements(root1, root2) {
 
     /**
      * @param {TreeNode | null} currentNode
-     * @returns {void}
      */
     function dfs(currentNode) {
       if (!currentNode) return;
