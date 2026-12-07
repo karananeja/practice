@@ -27881,3 +27881,29 @@ function goodNodes(root) {
 
   return count;
 }
+
+class BSTIterator {
+  constructor(root) {
+    this.current = root;
+    this.goLeft();
+  }
+
+  next() {
+    const current = this.stack.pop();
+    this.current = current.right;
+    this.goLeft();
+
+    return current.val;
+  }
+
+  hasNext() {
+    return this.stack.length > 0;
+  }
+
+  goLeft() {
+    while (this.current) {
+      this.stack.push(this.current);
+      this.current = this.current.left;
+    }
+  }
+}
