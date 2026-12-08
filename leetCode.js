@@ -27907,3 +27907,43 @@ class BSTIterator {
     }
   }
 }
+
+/**
+ * @param {number[]} nums
+ * @returns {TreeNode | null}
+ */
+function constructMaximumBinaryTree(nums) {
+  /**
+   * @param {number} left
+   * @param {number} right
+   * @returns {number}
+   */
+  function findMaxIndex(left, right) {
+    let maxIndex = left;
+
+    for (let i = left; i <= right; i++) {
+      if (nums[maxIndex] < nums[i]) maxIndex = i;
+    }
+
+    return maxIndex;
+  }
+
+  /**
+   * @param {number} left
+   * @param {number} right
+   * @returns {TreeNode | null}
+   */
+  function buildTree(left, right) {
+    if (left > right) return null;
+
+    const maxIndex = findMaxIndex(left, right);
+    const node = new TreeNode(nums[maxIndex]);
+
+    node.left = buildTree(left, maxIndex - 1);
+    node.right = buildTree(maxIndex + 1, right);
+
+    return node;
+  }
+
+  return buildTree(0, nums.length - 1);
+}
