@@ -27947,3 +27947,32 @@ function constructMaximumBinaryTree(nums) {
 
   return buildTree(0, nums.length - 1);
 }
+
+/**
+ * @param {number[]} nums
+ * @param {number} x
+ * @returns {number}
+ */
+function minOperations(nums, x) {
+  const sum = nums.reduce((sum, num) => sum + num, 0);
+  const goal = sum - x;
+  
+  if (goal < 0) return -1;
+
+  let l = 0;
+  let curr = 0;
+  let maxLen = -1;
+
+  for (let r = 0; r < nums.length; r++) {
+    curr += nums[r];
+
+    while (curr > goal && l <= r) {
+      curr -= nums[l++];
+    }
+
+    if (curr === goal) maxLen = Math.max(maxLen, r - l + 1);
+  }
+
+  return maxLen === -1 ? -1 : nums.length - maxLen;
+}
+console.log({ minOperations: minOperations([1, 1, 4, 2, 3], 5) });
