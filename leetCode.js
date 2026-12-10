@@ -27956,7 +27956,7 @@ function constructMaximumBinaryTree(nums) {
 function minOperations(nums, x) {
   const sum = nums.reduce((sum, num) => sum + num, 0);
   const goal = sum - x;
-  
+
   if (goal < 0) return -1;
 
   let l = 0;
@@ -27976,3 +27976,26 @@ function minOperations(nums, x) {
   return maxLen === -1 ? -1 : nums.length - maxLen;
 }
 console.log({ minOperations: minOperations([1, 1, 4, 2, 3], 5) });
+
+/**
+ * @param {TreeNode | null} root
+ * @param {number} val
+ * @returns {TreeNode | null}
+ */
+function insertIntoBST(root, val) {
+  /**
+   * @param {TreeNode | null} currentNode
+   * @returns {TreeNode}
+   */
+  function insertNode(currentNode) {
+    if (!currentNode) return new TreeNode(val);
+
+    if (currentNode.val < val)
+      currentNode.right = insertNode(currentNode.right);
+    else currentNode.left = insertNode(currentNode.left);
+
+    return currentNode;
+  }
+
+  return insertNode(root);
+}
