@@ -27999,3 +27999,31 @@ function insertIntoBST(root, val) {
 
   return insertNode(root);
 }
+
+/**
+ * @param {number} label
+ * @returns {number[]}
+ */
+function pathInZigZagTree(label) {
+  const result = [];
+  let nodeCount = 1,
+    level = 1;
+
+  while (label >= nodeCount * 2) {
+    nodeCount *= 2;
+    level++;
+  }
+
+  while (level > 0) {
+    result.push(label);
+
+    const max = Math.pow(2, level) - 1;
+    const min = Math.pow(2, level - 1);
+
+    label = Math.floor((max + min - label) / 2);
+    level--;
+  }
+
+  return result.reverse();
+}
+console.log({ pathInZigZagTree: pathInZigZagTree(14) });
