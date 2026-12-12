@@ -28027,3 +28027,39 @@ function pathInZigZagTree(label) {
   return result.reverse();
 }
 console.log({ pathInZigZagTree: pathInZigZagTree(14) });
+
+/**
+ * @param {TreeNode | null} root
+ * @param {number} val
+ * @returns {TreeNode | null}
+ */
+function insertIntoMaxTree(root, val) {
+  /**
+   * @param {TreeNode} node
+   * @returns {TreeNode}
+   */
+  function createNewRoot(node) {
+    const newNode = new TreeNode(val);
+    newNode.left = node;
+
+    return newNode;
+  }
+
+  if (val > root.val) return createNewRoot(root);
+
+  /**
+   * @param {TreeNode | null} node
+   * @returns {TreeNode | null}
+   */
+  function traverse(node) {
+    if (!node) return new TreeNode(val);
+
+    if (val > node.val) return createNewRoot(node);
+
+    node.right = traverse(node.right);
+
+    return node;
+  }
+
+  return traverse(root);
+}
