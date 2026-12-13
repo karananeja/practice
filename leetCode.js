@@ -28063,3 +28063,45 @@ function insertIntoMaxTree(root, val) {
 
   return traverse(root);
 }
+
+/**
+ * @param {string} s
+ * @param {string[][]} knowledge
+ * @returns {string}
+ */
+function evaluate(s, knowledge) {
+  const knowledgeMapping = {};
+  let isBracketOpen = false,
+    currentKey = '';
+
+  for (const [key, value] of knowledge) {
+    knowledgeMapping[key] = value;
+  }
+
+  let result = '';
+
+  for (let idx = 0; idx < s.length; idx++) {
+    const char = s[idx];
+
+    if (char === '(' && !isBracketOpen) {
+      isBracketOpen = true;
+      continue;
+    }
+
+    if (isBracketOpen && char !== ')') currentKey += char;
+
+    if (isBracketOpen && char === ')') {
+      isBracketOpen = false;
+
+      result += knowledgeMapping[currentKey] ?? '?';
+
+      currentKey = '';
+      continue;
+    }
+
+    if (!isBracketOpen) result += char;
+  }
+
+  return result;
+}
+console.log({ evaluate: evaluate('hi(name)', [['a', 'b']]) });
