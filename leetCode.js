@@ -28105,3 +28105,36 @@ function evaluate(s, knowledge) {
   return result;
 }
 console.log({ evaluate: evaluate('hi(name)', [['a', 'b']]) });
+
+/**
+ * @param {TreeNode | null} root
+ * @returns {void}
+ */
+function recoverTree(root) {
+  let prev = null;
+  let first = null;
+  let second = null;
+
+  /**
+   * @param {TreeNode | null} node
+   * @returns {void}
+   */
+  function traverse(node) {
+    if (!node) return;
+
+    traverse(node.left);
+
+    if (prev && prev.val > node.val) {
+      if (!first) first = prev;
+      second = node;
+    }
+
+    prev = node;
+
+    traverse(node.right);
+  }
+
+  traverse(root);
+
+  [first.val, second.val] = [second.val, first.val];
+}
