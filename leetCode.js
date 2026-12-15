@@ -28138,3 +28138,22 @@ function recoverTree(root) {
 
   [first.val, second.val] = [second.val, first.val];
 }
+
+/**
+ * @param {number} n
+ * @returns {boolean}
+ */
+function checkGoodInteger(n) {
+  let squareSum = 0,
+    digitSum = 0;
+
+  while (n) {
+    const digit = n % 10;
+    squareSum += digit ** 2;
+    digitSum += digit;
+    n = Math.floor(n / 10);
+  }
+
+  return squareSum - digitSum >= 50;
+}
+console.log({ checkGoodInteger: checkGoodInteger(19) });
