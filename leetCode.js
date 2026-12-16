@@ -28157,3 +28157,26 @@ function checkGoodInteger(n) {
   return squareSum - digitSum >= 50;
 }
 console.log({ checkGoodInteger: checkGoodInteger(19) });
+
+/**
+ * @param {number} n
+ * @param {number} s
+ * @returns {number}
+ */
+function largestInteger(n, s) {
+  if (s > 9 * n) return -1;
+
+  if (s === 0) return 0;
+
+  let largestNumber = 0;
+
+  while (n) {
+    const currentDigit = Math.min(s, 9);
+    largestNumber = largestNumber * 10 + currentDigit;
+    s -= currentDigit;
+    n--;
+  }
+
+  return largestNumber;
+}
+console.log({ largestInteger: largestInteger(2, 19) });
