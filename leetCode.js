@@ -28180,3 +28180,33 @@ function largestInteger(n, s) {
   return largestNumber;
 }
 console.log({ largestInteger: largestInteger(2, 19) });
+
+/**
+ * @param {number[]} nums
+ * @returns {number[]}
+ */
+function rearrangeArray(nums) {
+  const frequency = new Array(101).fill(0);
+  let maxFrequency = 0;
+
+  for (const num of nums) {
+    frequency[num]++;
+    maxFrequency = Math.max(maxFrequency, frequency[num]);
+  }
+
+  const result = [];
+
+  while (maxFrequency > 0) {
+    for (let num = 0; num < frequency.length; num++) {
+      if (frequency[num] > 0) {
+        result.push(num);
+        frequency[num]--;
+      }
+    }
+
+    maxFrequency--;
+  }
+
+  return result;
+}
+console.log({ rearrangeArray: rearrangeArray([3, 1, 3, 2, 1, 3]) });
