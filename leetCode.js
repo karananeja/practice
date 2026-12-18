@@ -28210,3 +28210,31 @@ function rearrangeArray(nums) {
   return result;
 }
 console.log({ rearrangeArray: rearrangeArray([3, 1, 3, 2, 1, 3]) });
+
+/**
+ * @param {number[][]} intervals
+ * @returns {number}
+ */
+function countIntersectingIntervals(intervals) {
+  let count = 0;
+
+  for (let i = 0; i < intervals.length; i++) {
+    for (let j = i + 1; j < intervals.length; j++) {
+      const [start1, end1] = intervals[i];
+      const [start2, end2] = intervals[j];
+
+      if (start1 <= end2 && start2 <= end1) {
+        count++;
+      }
+    }
+  }
+
+  return count;
+}
+console.log({
+  countIntersectingIntervals: countIntersectingIntervals([
+    [1, 2],
+    [2, 3],
+    [3, 4],
+  ]),
+});
