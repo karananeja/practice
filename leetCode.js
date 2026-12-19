@@ -28238,3 +28238,26 @@ console.log({
     [3, 4],
   ]),
 });
+
+/**
+ * @param {string} s
+ * @returns {boolean}
+ */
+function checkValidString(s) {
+  const len = s.length - 1;
+  let openCount = 0,
+    closeCount = 0;
+
+  for (let i = 0; i <= len; i++) {
+    if (s[i] === '(' || s[i] === '*') openCount++;
+    else openCount--;
+
+    if (s[len - i] === ')' || s[len - i] === '*') closeCount++;
+    else closeCount--;
+
+    if (openCount < 0 || closeCount < 0) return false;
+  }
+
+  return true;
+}
+console.log({ checkValidString: checkValidString('()') });
