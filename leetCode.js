@@ -28261,3 +28261,39 @@ function checkValidString(s) {
   return true;
 }
 console.log({ checkValidString: checkValidString('()') });
+
+/**
+ * @param {TreeNode | null} root
+ * @returns {string}
+ */
+function tree2str(root) {
+  let treeString = '';
+
+  /**
+   * @param {TreeNode | null} node
+   * @returns {void}
+   */
+  function traverse(node) {
+    if (!node) return;
+
+    treeString += node.val;
+
+    if (node.left) {
+      treeString += '(';
+      traverse(node.left);
+      treeString += ')';
+    }
+
+    if (!node.left && node.right) treeString += '()';
+
+    if (node.right) {
+      treeString += '(';
+      traverse(node.right);
+      treeString += ')';
+    }
+  }
+
+  traverse(root);
+
+  return treeString;
+}
