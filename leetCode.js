@@ -28322,3 +28322,31 @@ function scoreOfParentheses(s) {
   return stack[0];
 }
 console.log({ scoreOfParentheses: scoreOfParentheses('()()') });
+
+/**
+ * @param {TreeNode | null} root
+ * @returns {number}
+ */
+function countDominantNodes(root) {
+  let dominantCount = 0;
+
+  /**
+   * @param {TreeNode | null} node
+   * @returns {number}
+   */
+  function traverse(node) {
+    if (!node) return 0;
+
+    const leftMax = traverse(node.left);
+    const rightMax = traverse(node.right);
+    const nodeValue = node.val;
+
+    if (leftMax <= nodeValue && rightMax <= nodeValue) dominantCount++;
+
+    return Math.max(nodeValue, leftMax, rightMax);
+  }
+
+  traverse(root);
+
+  return dominantCount;
+}
