@@ -28350,3 +28350,39 @@ function countDominantNodes(root) {
 
   return dominantCount;
 }
+
+/**
+ * @param {TreeNode | null} root
+ * @param {number} targetSum
+ * @returns {number[][]}
+ */
+function pathSum(root, targetSum) {
+  const paths = [];
+  let currentSum = 0;
+
+  /**
+   * @param {TreeNode | null} node
+   * @param {number[]} currentPath
+   * @returns {void}
+   */
+  function traverse(node, currentPath) {
+    if (!node) return;
+
+    const value = node.val;
+    currentSum += value;
+    currentPath.push(value);
+
+    if (!node.left && !node.right && currentSum === targetSum)
+      paths.push([...currentPath]);
+
+    traverse(node.left, currentPath);
+    traverse(node.right, currentPath);
+
+    currentPath.pop();
+    currentSum -= value;
+  }
+
+  traverse(root, []);
+
+  return paths;
+}
