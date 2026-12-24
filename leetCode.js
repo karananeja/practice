@@ -28374,3 +28374,39 @@ function pathSum(root, targetSum) {
 
   return paths;
 }
+
+/**
+ * @param {number[][]} graph
+ * @returns {number[][]}
+ */
+function allPathsSourceTarget(graph) {
+  const allPaths = [];
+  const destination = graph.length - 1;
+
+  /**
+   * @param {number} node
+   * @param {number[]} currentPath
+   * @returns {void}
+   */
+  function traverse(node, currentPath) {
+    if (node === destination) {
+      allPaths.push([...currentPath, node]);
+      return;
+    }
+
+    currentPath.push(node);
+
+    for (const neighbor of graph[node]) {
+      traverse(neighbor, currentPath);
+    }
+
+    currentPath.pop();
+  }
+
+  traverse(0, []);
+
+  return allPaths;
+}
+console.log({
+  allPathsSourceTarget: allPathsSourceTarget([[1, 2], [3], [3], []]),
+});
