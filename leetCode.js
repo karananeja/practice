@@ -28410,3 +28410,62 @@ function allPathsSourceTarget(graph) {
 console.log({
   allPathsSourceTarget: allPathsSourceTarget([[1, 2], [3], [3], []]),
 });
+
+/**
+ * @param {string[][]} board
+ * @param {string} word
+ * @returns {boolean}
+ */
+function exist(board, word) {
+  const row = board.length,
+    col = board[0].length;
+  const dr = [-1, 1, 0, 0];
+  const dc = [0, 0, -1, 1];
+
+  /**
+   * @param {number} i
+   * @param {number} j
+   * @param {number} index
+   * @returns {boolean}
+   */
+  function traverse(i, j, index) {
+    if (index === word.length) return true;
+
+    if (i < 0 || j < 0 || i >= row || j >= col || board[i][j] !== word[index])
+      return false;
+
+    const originalChar = board[i][j];
+    board[i][j] = '#';
+
+    let found = false;
+
+    for (let k = 0; k < 4; k++) {
+      if (traverse(i + dr[k], j + dc[k], index + 1)) {
+        found = true;
+        break;
+      }
+    }
+
+    board[i][j] = originalChar;
+
+    return found;
+  }
+
+  for (let i = 0; i < row; i++) {
+    for (let j = 0; j < col; j++) {
+      if (traverse(i, j, 0)) return true;
+    }
+  }
+
+  return false;
+}
+console.log({
+  exist: exist(
+    [
+      ['A', 'B', 'C', 'E'],
+      ['S', 'F', 'C', 'S'],
+      ['A', 'D', 'E', 'E'],
+    ],
+    'ABCCED',
+  ),
+});
