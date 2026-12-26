@@ -28469,3 +28469,16 @@ console.log({
     'ABCCED',
   ),
 });
+
+/**
+ * @param {number[]} nums
+ * @returns {number}
+ */
+function minimumPrefixLength(nums) {
+  for (let i = nums.length - 2; i >= 0; i--) {
+    if (nums[i] >= nums[i + 1]) return i + 1;
+  }
+
+  return 0;
+}
+console.log({ minimumPrefixLength: minimumPrefixLength([1, 2, 3, 4]) });
