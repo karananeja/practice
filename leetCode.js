@@ -28482,3 +28482,38 @@ function minimumPrefixLength(nums) {
   return 0;
 }
 console.log({ minimumPrefixLength: minimumPrefixLength([1, 2, 3, 4]) });
+
+/**
+ * @param {string[][]} responses
+ * @returns {string}
+ */
+function findCommonResponse(responses) {
+  let result = '',
+    maxCount = -1;
+  const counts = {};
+
+  for (const resp of responses) {
+    const unique = [...new Set(resp)];
+
+    for (const word of unique) {
+      counts[word] = (counts[word] || 0) + 1;
+
+      if (counts[word] > maxCount) {
+        maxCount = counts[word];
+        result = word;
+      } else if (counts[word] === maxCount) {
+        if (result > word) result = word;
+      }
+    }
+  }
+
+  return result;
+}
+console.log({
+  findCommonResponse: findCommonResponse([
+    ['good', 'ok', 'good'],
+    ['ok', 'bad'],
+    ['bad', 'notsure'],
+    ['great', 'good'],
+  ]),
+});
