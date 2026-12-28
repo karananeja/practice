@@ -28517,3 +28517,27 @@ console.log({
     ['great', 'good'],
   ]),
 });
+
+/**
+ * @param {number[]} nums
+ * @param {number[]} queries
+ * @param {number} x
+ * @returns {number[]}
+ */
+function occurrencesOfElement(nums, queries, x) {
+  const indices = [];
+
+  for (let i = 0; i < nums.length; i++) {
+    if (nums[i] === x) indices.push(i);
+  }
+
+  const result = [];
+
+  for (const query of queries) {
+    const index = indices[query - 1];
+    result.push(index !== undefined ? index : -1);
+  }
+
+  return result;
+}
+console.log({ occurrencesOfElement: occurrencesOfElement([1, 2, 3], [10], 5) });
