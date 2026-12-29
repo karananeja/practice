@@ -28541,3 +28541,25 @@ function occurrencesOfElement(nums, queries, x) {
   return result;
 }
 console.log({ occurrencesOfElement: occurrencesOfElement([1, 2, 3], [10], 5) });
+
+/**
+ * @param {number} num
+ * @param {number} sum
+ * @returns {string}
+ */
+function maxSumOfSquares(num, sum) {
+  if (sum > num * 9) return '';
+
+  let count = 0;
+  const result = [];
+
+  while (count < num) {
+    const digit = Math.min(sum, 9);
+    result.push(digit);
+    sum -= digit;
+    count++;
+  }
+
+  return result.join('');
+}
+console.log({ maxSumOfSquares: maxSumOfSquares(2, 3) });
