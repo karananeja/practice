@@ -28563,3 +28563,30 @@ function maxSumOfSquares(num, sum) {
   return result.join('');
 }
 console.log({ maxSumOfSquares: maxSumOfSquares(2, 3) });
+
+/**
+ * @param {number[]} nums
+ * @returns {number}
+ */
+function maxAlternatingSum(nums) {
+  const n = nums.length;
+
+  for (let i = 0; i < n; i++) {
+    nums[i] *= nums[i];
+  }
+
+  nums.sort((a, b) => a - b);
+
+  let ans = 0;
+
+  for (let i = 0; i < Math.floor(n / 2); i++) {
+    ans -= nums[i];
+  }
+
+  for (let i = Math.floor(n / 2); i < n; i++) {
+    ans += nums[i];
+  }
+
+  return ans;
+}
+console.log({ maxAlternatingSum: maxAlternatingSum([1, 2, 3]) });
