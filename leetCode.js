@@ -28590,3 +28590,32 @@ function maxAlternatingSum(nums) {
   return ans;
 }
 console.log({ maxAlternatingSum: maxAlternatingSum([1, 2, 3]) });
+
+/**
+ * @param {number} n
+ * @param {number} k
+ * @returns {string[]}
+ */
+function generateValidStrings(n, k) {
+  const result = [];
+
+  /**
+   * @param {string} str
+   * @param {number} score
+   * @returns {void}
+   */
+  function backtrack(str, score) {
+    if (str.length === n) {
+      if (score <= k) result.push(str);
+      return;
+    }
+
+    backtrack(str + '0', score);
+
+    if (str[str.length - 1] !== '1') backtrack(str + '1', score + str.length);
+  }
+
+  backtrack('', 0);
+  return result;
+}
+console.log({ generateValidStrings: generateValidStrings(12, 66) });
