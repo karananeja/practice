@@ -28619,3 +28619,24 @@ function generateValidStrings(n, k) {
   return result;
 }
 console.log({ generateValidStrings: generateValidStrings(12, 66) });
+
+/**
+ * @param {string} target
+ * @returns {string[]}
+ */
+function stringSequence(target) {
+  const result = ['a'];
+  const current = ['a'];
+
+  while (current.join('') !== target) {
+    const i = current.length - 1;
+
+    if (current[i] === target[i]) current.push('a');
+    else current[i] = String.fromCharCode(current[i].charCodeAt(0) + 1);
+
+    result.push(current.join(''));
+  }
+
+  return result;
+}
+console.log({ stringSequence: stringSequence('abc') });
