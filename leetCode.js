@@ -28640,3 +28640,46 @@ function stringSequence(target) {
   return result;
 }
 console.log({ stringSequence: stringSequence('abc') });
+
+/**
+ * @param {number[]} nums
+ * @returns {number}
+ */
+function minSwaps(nums) {
+  const digitSum = [];
+
+  for (let i = 0; i < nums.length; i++) {
+    let num = nums[i],
+      sum = 0;
+
+    while (num) {
+      sum += num % 10;
+      num = Math.floor(num / 10);
+    }
+
+    digitSum.push([nums[i], sum, i]);
+  }
+
+  digitSum.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+
+  let swapCount = 0;
+  const visited = new Set();
+
+  for (let i = 0; i < digitSum.length; i++) {
+    if (visited.has(i)) continue;
+
+    let current = i,
+      cycleLength = 0;
+
+    while (!visited.has(current)) {
+      visited.add(current);
+      cycleLength++;
+      current = digitSum[current][2];
+    }
+
+    swapCount += cycleLength - 1;
+  }
+
+  return swapCount;
+}
+console.log({ minSwaps: minSwaps([37, 100]) });
